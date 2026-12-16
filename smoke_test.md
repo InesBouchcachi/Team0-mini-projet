@@ -1,210 +1,141 @@
-# Smoke Test – Team 0
-## LongEval 2024 – French Collection
+# Smoke Test — Team 0
+## LongEval French — pipeline spaCy + NLTK + Snowball
 
-**Projet :** Information Retrieval  
-**Équipe :** Team 0  
-**Environnement :** Python 3.12.16, PyTerrier 1.1.2, Terrier 5.11, Java 27
+> **Important :** ce document remplace l'ancien smoke test fondé sur le tokenizer UTF de Terrier.
+> Les valeurs de l'ancienne branche UTF (notamment MAP = 0.223090) ne valident pas le pipeline actuel.
+> Les champs marqués **À RENSEIGNER** doivent être remplis à partir des sorties réelles de l'exécution finale.
+> Ne pas recopier les statistiques d'un ancien index ni celles des tests de 1 000, 10 000 ou 100 000 documents.
 
----
+## 1. Configuration validée
 
-## 1. Objectif
-
-Ce document présente les tests effectués pour vérifier le bon fonctionnement du pipeline Information Retrieval de Team 0.
-
-Les tests couvrent :
-- L'intégrité des données.
-- La cohérence des requêtes et des qrels.
-- La construction et la validation de l'index Terrier.
-- La correspondance des identifiants de documents.
-- Le fonctionnement de la recherche BM25.
-- L'évaluation des performances du système.
-
-## 2. Vérification du dataset
-
-Collection utilisée : LongEval 2024 – French Training Collection.
-
-| Élément | Résultat |
-|---|---:|
-| Nombre de fichiers JSON | 127 |
-| Nombre de documents | 2 049 729 |
-| Documents contenant `id` et `contents` | Tous |
-| Erreurs JSON | 0 |
-| Nombre de requêtes | 599 |
-| Nombre de qrels | 9 785 |
-
-**Résultat : PASS**
-
-Les fichiers JSON ont été lus sans erreur. Chaque document contient les champs nécessaires à l'indexation.
-
-## 3. Vérification des requêtes et des qrels
-
-Les fichiers utilisés sont :
-- `Queries/train.trec`
-- `Qrels/train.txt`
-
-Résultats de `check_data.py` :
-
-| Contrôle | Résultat |
-|---|---:|
-| Nombre de requêtes | 599 |
-| Query IDs uniques | 599 |
-| Query IDs dans les qrels | 599 |
-| Requêtes sans qrels | 0 |
-| Qrels sans requête | 0 |
-| Documents pertinents | 4 362 |
-| Documents non pertinents | 5 423 |
-| Qrels dupliqués | 0 |
-
-**Résultat : PASS**
-
-Tous les identifiants de requêtes présents dans les qrels correspondent aux requêtes du fichier TREC. Aucun doublon de jugement pour une paire `(qid, docno)` n'a été détecté.
-
-## 4. Vérification de l'indexation
-
-L'index a été construit avec PyTerrier et Terrier.
-
-Configuration utilisée :
-
-| Paramètre | Valeur |
+| Élément | Configuration |
 |---|---|
-| Collection | LongEval 2024 – French |
-| Format source | JSON |
-| Champ identifiant | `id` |
+| Collection | LongEval French Training Collection, archive `2023_01` |
+| Documents | `Documents/Json/*.txt` (JSON Lines) |
+| Identifiant source | `id` |
 | Champ textuel | `contents` |
-| Métadonnée Terrier | `docno` |
-| Tokenisation | UTF |
-| Stemming | FrenchSnowballStemmer |
-| Stopwords | NLTK French – 157 mots |
+| Tokenizer linguistique | `spacy.blank("fr")` |
+| Filtrage | `token.is_alpha` |
+| Normalisation | minuscules |
+| Stopwords | NLTK French |
+| Stemming | NLTK `SnowballStemmer("french")` |
+| Transmission à Terrier | texte prétraité, séparé par espaces |
+| Tokenizer Terrier | `whitespace` |
+| Stemmer/stopwords Terrier | désactivés (`None`) |
+| Paramètres BM25 de référence | `k1=1.2`, `b=0.75` |
+| Index final | `results/longeval_french_index_spacy_final` |
 
-Résultats :
+La fonction de référence est celle de `preprocessing.py`. Le même traitement doit être appliqué aux documents et aux requêtes. `spacy.blank("fr")` fournit un tokenizer, pas une lemmatisation.
 
-| Contrôle | Résultat |
+## 2. Vérification des données source
+
+| Contrôle | Valeur attendue / observée |
 |---|---:|
-| Documents lus | 2 049 729 |
-| Documents dans l'index | 2 049 729 |
-| Documents vides signalés | 27 |
-| Version Terrier | 5.11 |
+| Fichiers JSONL (`*.txt`) | 127 |
+| Documents source | 2 049 729 |
+| Requêtes | 599 |
+| Qrels | 9 785 |
+| QIDs uniques | 599 |
+| Documents distincts référencés par les qrels | 6 330 |
+| Doublons `(qid, docno)` | 0 |
 
-**Résultat : PASS**
+**Statut :** contrôles initiaux documentés comme réussis. Les nombres ci-dessus concernent les données source, pas automatiquement l'index final.
 
-Tous les documents ont été comptabilisés dans l'index.
+## 3. Vérification de l'index final
 
-Terrier a signalé 27 documents vides, qui ne contiennent pas de contenu indexable. Cet avertissement n'a pas empêché la construction de l'index.
+À exécuter sur l'index spaCy + Snowball final, et non sur l'ancien index UTF.
 
-## 5. Vérification des identifiants des documents
-
-Le fichier `check_index.py` a permis de vérifier que les identifiants des documents présents dans les qrels existent dans l'index.
-
-| Contrôle | Résultat |
+| Contrôle | Résultat final |
 |---|---:|
-| Documents uniques dans les qrels | 6 330 |
-| Documents trouvés dans l'index | 6 330 |
-| Documents absents de l'index | 0 |
+| Documents dans l'index | **À RENSEIGNER** |
+| Tokens dans l'index | **À RENSEIGNER** |
+| Termes uniques | **À RENSEIGNER** |
+| Postings | **À RENSEIGNER** |
+| Documents vides | **À RENSEIGNER** |
+| `docno` qrels présents | **À RENSEIGNER / 6 330 attendus** |
+| `docno` qrels absents | **À RENSEIGNER / 0 attendu** |
 
-**Résultat : PASS**
+Commandes de contrôle :
 
-Tous les documents référencés dans les qrels ont été retrouvés dans l'index Terrier.
+```powershell
+python -c "import pyterrier as pt; pt.java.init(); i=pt.terrier.TerrierIndex('results/longeval_french_index_spacy_final'); print(i.collection_statistics())"
+```
 
-## 6. Test de recherche BM25
+La vérification des `docno` doit être exécutée avec le script de contrôle correspondant à l'index final. Ne pas recopier automatiquement l'ancien résultat 6 330/6 330 : il doit être confirmé sur cet index.
 
-Une recherche de test a été effectuée avec la requête :
+## 4. Test de cohérence du prétraitement
 
-`affaire outreau`
+Le pipeline doit être identique pour documents et requêtes :
 
-Configuration BM25 :
+1. spaCy tokenizer français ;
+2. conservation des tokens alphabétiques ;
+3. passage en minuscules ;
+4. suppression des stopwords NLTK français ;
+5. stemming Snowball français ;
+6. transmission à Terrier via `whitespace`, sans second stemming ni seconde suppression des stopwords.
+
+Deux requêtes URL sont connues pour devenir vides avec `token.is_alpha` :
+
+- `q012325769804478` — `emplois.inclusion.beta.gouv.fr`
+- `q012325769804782` — `impots.goouv.fr`
+
+Elles doivent apparaître dans le rapport des requêtes vides. Elles ne doivent pas être supprimées silencieusement. Toute modification de la règle URL doit être appliquée aux documents et aux requêtes ; si elle modifie les tokens documentaires, l'index doit être reconstruit.
+
+## 5. Test de recherche BM25
+
+Requête de test : `affaire outreau`
 
 | Paramètre | Valeur |
 |---|---:|
-| k1 | 1.2 |
-| b | 0.75 |
+| `k1` | 1.2 |
+| `b` | 0.75 |
 | Nombre maximal de résultats | 10 |
 
-Résultat :
-- 10 documents retournés.
-- Identifiants `docno` présents.
-- Rangs attribués.
-- Scores BM25 calculés.
+Résultat de l'exécution finale :
 
-Exemple :
+- Nombre de documents retournés : **À RENSEIGNER**
+- `docno` présents : **À RENSEIGNER**
+- Scores BM25 numériques : **À RENSEIGNER**
+- Résultats triés par score décroissant : **À RENSEIGNER**
 
-| docno | rank | score |
-|---|---:|---:|
-| doc012305915424 | 0 | 32.798478 |
-| doc012304915803 | 1 | 32.616095 |
-| doc012303512582 | 2 | 32.542231 |
-| doc012311802151 | 3 | 32.332365 |
-| doc012301309597 | 4 | 31.460935 |
+Un résultat historique sur une ancienne configuration donnait `doc012305915424` en première position avec un score de `32.798478`. Ne pas le présenter comme résultat du nouvel index sans l'avoir reproduit.
 
-**Résultat : PASS**
+## 6. Évaluation BM25 — configuration actuelle
 
-Le système retourne correctement des documents classés par score BM25 décroissant.
+Les résultats corrigés disponibles pour la branche spaCy + Snowball sont :
 
-## 7. Évaluation du système
-
-L'évaluation a été réalisée avec les 599 requêtes et les 9 785 jugements de pertinence.
-
-Métriques utilisées :
-- MAP
-- Precision at 5 (P@5)
-- Recall at 5 (R@5)
-- NDCG at 5
-
-Résultats de référence :
-
-| Métrique | Résultat |
+| Métrique | Baseline `k1=1.2`, `b=0.75` |
 |---|---:|
-| MAP | 0.223090 |
-| P@5 | 0.228715 |
-| R@5 | 0.163048 |
-| NDCG@5 | 0.197875 |
+| MAP | 0.219654 |
+| MRR | 0.417660 |
+| P@5 | 0.221703 |
+| P@10 | 0.189482 |
+| P@100 | 0.046244 |
+| Recall@5 | 0.158279 |
+| Recall@10 | 0.268525 |
+| Recall@100 | 0.635819 |
+| nDCG@5 | 0.193658 |
+| nDCG@10 | 0.232797 |
+| nDCG@100 | 0.366135 |
 
-**Résultat : PASS**
+Source : grille corrigée `evaluation_bm25_spacy_snowball.csv`. Ces métriques ne doivent pas être mélangées avec l'ancienne baseline UTF (MAP 0.223090).
 
-L'évaluation s'est exécutée sans erreur et les résultats ont été enregistrés dans :
+**Résultat :** évaluation déjà exécutée avec le prétraitement des requêtes corrigé. Pour une validation finale, relancer `eval.py` sur l'index final actuellement livré et archiver le CSV produit.
 
-`results/evaluation_bm25.csv`
+## 7. Critères de réussite
 
-Ces valeurs constituent la baseline de Team 0. Elles ne permettent pas, à elles seules, de conclure que le système est performant ou supérieur à une autre configuration.
+Le smoke test ne peut être déclaré entièrement PASS que si tous les contrôles suivants sont confirmés sur la version finale :
 
-## 8. Vérification de la configuration enregistrée
+- [ ] Index final chargeable.
+- [ ] 2 049 729 documents présents.
+- [ ] Statistiques tokens/termes/postings enregistrées.
+- [ ] 599 requêtes lues.
+- [ ] 6 330 `docno` qrels présents, aucun absent.
+- [ ] Prétraitement des requêtes identique à celui des documents.
+- [ ] Requête BM25 non vide retourne des documents avec scores.
+- [ ] `eval.py` termine sans erreur et produit le CSV attendu.
+- [ ] CSV et logs archivés avec la version du code et les paramètres utilisés.
 
-Le fichier `data.properties` de l'index a été inspecté.
+## 8. Conclusion
 
-Propriétés vérifiées :
-
-- `index.terrier.version = 5.11`
-- `num.Documents = 2049729`
-- `index.meta.key-names = docno`
-- `index.meta.value-lengths = 64`
-- `termpipelines` contient le traitement personnalisé des stopwords et `FrenchSnowballStemmer`.
-- La liste des stopwords est enregistrée dans `pyterrier.stopwords`.
-
-**Résultat : PASS pour l'inspection de la configuration enregistrée.**
-
-La vérification indépendante de l'équivalence exacte entre le traitement des requêtes et celui des documents reste à compléter.
-
-## 9. Avertissements
-
-Deux avertissements ont été observés :
-
-1. Terrier signale 27 documents vides pendant l'indexation.
-2. Java 27 affiche un avertissement relatif à l'accès natif de la bibliothèque Zstandard (`zstd`).
-
-Ces avertissements n'ont pas empêché l'indexation, la recherche ou l'évaluation.
-
-## 10. Conclusion
-
-Les tests réalisés confirment que :
-
-- Le dataset est lisible et exploitable.
-- Les requêtes et les qrels sont cohérents.
-- L'index Terrier contient les 2 049 729 documents comptabilisés.
-- Tous les 6 330 identifiants de documents évalués existent dans l'index.
-- La recherche BM25 fonctionne.
-- L'évaluation retourne les quatre métriques demandées.
-
-L'index et le pipeline de base sont opérationnels.
-
-**Statut global : VALIDATION FONCTIONNELLE RÉUSSIE.**
-
-Certaines vérifications complémentaires du preprocessing des requêtes restent à effectuer avant de considérer le pipeline entièrement documenté et prêt pour une comparaison expérimentale.
+Les tests historiques démontrent que le corpus, PyTerrier/Terrier et BM25 ont fonctionné dans les versions précédentes. Toutefois, seule une exécution sur l'index `longeval_french_index_spacy_final` permet de certifier la configuration actuelle. Tant que les cases de la section 7 et les statistiques de la section 3 ne sont pas renseignées, le statut correct est **validation fonctionnelle partielle — validation finale à confirmer**.
