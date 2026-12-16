@@ -1,0 +1,58 @@
+{
+    "status": "SUCCESS",
+    "timestamp": "2026-12-16T16:30:58",
+    "index_path": "results\\longeval_french_index_spacy_final",
+    "corpus_path": "C:\\Users\\DELL\\Downloads\\LongEval Train Collection\\LongEval Train Collection\\2023_01\\French\\Documents\\Json",
+    "expected_documents": 2049729,
+    "documents_processed": 2049729,
+    "tokens_processed": 1105789057,
+    "empty_documents": 306,
+    "long_tokens_removed": 28,
+    "long_token_examples": [
+        [
+            "xboloxboloxloxloxloxloxloxloxloxloxlxolxolxolxolxoxloxlxloxlxolxolxxlxllxoxlxloxlxxloxlxlxolxoxlxlxxboloxboloxloxloxloxloxloxloxloxloxlxolxolxolxolxoxloxlxloxlxolxolxxlxllxoxlxloxlxxloxlxlxolxoxlxlxxboloxboloxloxloxloxloxloxloxloxloxlxolxolxolxolxoxloxlxloxlxolxolxxlxllxoxlxloxlxxloxlxlxolxoxlxlx",
+            297
+        ],
+        [
+            "villevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevillevill",
+            309
+        ],
+        [
+            "londreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondreslondr",
+            1433
+        ],
+        [
+            "francefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefrancefr",
+            296
+        ],
+        [
+            "europeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeuropeeurop",
+            299
+        ],
+        [
+            "hahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaaahahahaaaahahahaaaaaahahahahahaaaaaaaaaaaaaaahahahaaaaahahahahaaaaaa",
+            815
+        ],
+        [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            261
+        ],
+        [
+            "mammmamamamammmamammamamamamammmamaamaaaaamamammaamamamammaaamamammammmmaaaammaaamamamaamammmaaaaammmmmaamaaaaamammmmmaaaammmammmmmaamaammmmmmmmaaaamaammmmmaaaaammmmmammaaaanannannannaanaananannnaaanaaannannanaaaaannnnnanaaaanannnnaaaaannannanaanaaannnannaaaaaaaannnannaaaaaanannnnaaaaaaannnnnnaaaaaaannnnnnaaaaaaanannnnnaaaaaaaannnnnnaaaaagigggigggggggggggggigggggggggggggigiigggggggigggggggiiiggggggggggggggggggggggggggg",
+            422
+        ],
+        [
+            "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddiriririririrrrriirirrrrririrrrrrirriirrrrrirririrriiirriirririiirrrirrrirrriirirrrrrrririrrrrrreceeccecceccececeeeececcecececeeeeeccccccceceececeeeeccccecceeceeeeecececcecceeeceeceecccccccceeecccccccecececeeceeeecccccccceceeeeeeeececccccccccceeeeceecccceceeeeeecececceeccceccce",
+            370
+        ],
+        [
+            "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            258
+        ]
+    ],
+    "max_term_length": 256,
+    "batch_size": 1000,
+    "elapsed_seconds": 47490.71,
+    "error": null,
+    "error_traceback": null
+}
