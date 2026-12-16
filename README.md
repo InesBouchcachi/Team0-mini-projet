@@ -278,6 +278,12 @@ Le script de production doit comparer le nombre de documents et le nombre de tok
 
 ---
 
+## 5.4 Règle de cohérence des documents de validation
+
+Le fichier `smoke_test.md` doit décrire exclusivement la configuration effectivement évaluée. Les anciens résultats UTF/Terrier (MAP 0.223090) sont historiques et ne doivent pas être présentés comme la validation du pipeline spaCy + NLTK + Snowball. Pour la configuration actuelle, la baseline corrigée documentée est MAP = 0.219654 avec `k1=1.2` et `b=0.75`. Les statistiques exactes de l'index complet doivent être relevées directement dans l'index final.
+
+---
+
 ## 6. Vérification de l'index et smoke tests
 
 Les tests successifs ont été utilisés pour limiter le risque d'une construction complète défaillante :
@@ -586,3 +592,10 @@ Avant de déclarer le package Team 0 définitivement prêt à être transmis, co
 - [ ] Conserver le `smoke_test.md` final avec les résultats de lecture, indexation, retrieval et correspondance qrels.
 
 Tant que ces éléments ne sont pas tous documentés, les résultats explicitement marqués comme historiques ou à compléter ne doivent pas être présentés comme des mesures finales vérifiées.
+
+
+## 15. Note de validation avant remise
+
+La présence d'un fichier ou d'un graphique dans le dépôt ne constitue pas, à elle seule, une preuve de validation. Avant remise, exécuter le smoke test sur `results/longeval_french_index_spacy_final`, vérifier les 6 330 identifiants `docno` des qrels sur cet index, puis reporter les statistiques exactes de l'index. Ne pas réutiliser les valeurs de l'ancienne branche UTF pour décrire la branche spaCy + Snowball.
+
+L'analyse Zipf/Heaps doit préciser son unité lexicale. Le script corrigé fourni avec ce dépôt applique `preprocessing.py` (spaCy + stopwords NLTK + Snowball) aux documents. Ses courbes décrivent donc le vocabulaire prétraité, et non le texte brut. Les statistiques issues d'une regex sur le texte brut ne sont pas directement comparables aux statistiques Terrier.
