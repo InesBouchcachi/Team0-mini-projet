@@ -571,31 +571,6 @@ Pour une reproduction, archiver au minimum :
 
 ---
 
-## 13. Références
 
-1. Cahier des charges du mini-projet, *Selective LLM-Based Query Expansion for French Information Retrieval* : sections 3.2–3.3 (corpus et infrastructure), 4.1 (exploration du français), 4.2 (prétraitement), 4.3 (indexation), 4.4 (BM25), 4.8–4.9 (évaluation et coût).  
-2. CLEF LongEval — données 2024 : <https://clef-longeval.github.io/2024/data/>.  
-3. PyTerrier — indexation Terrier : <https://pyterrier.readthedocs.io/en/latest/terrier/indexing.html>.  
-4. PyTerrier — retrieval Terrier : <https://pyterrier.readthedocs.io/en/latest/terrier/retrieval.html>.
-
----
-
-## 14. État des éléments à finaliser
-
-Avant de déclarer le package Team 0 définitivement prêt à être transmis, compléter ou archiver les éléments suivants :
-
-- [ ] Copier dans ce README les statistiques exactes (tokens, termes, postings) de l'index spaCy final complet.
-- [ ] Conserver le log vérifiant la présence des 6 330 `docno` des qrels dans cet index final.
-- [ ] Enregistrer les versions exactes de spaCy, NLTK et pandas dans `requirements.txt` ou un fichier de verrouillage.
-- [ ] Conserver les CSV historiques d'origine pour l'expérience UTF avec et sans Snowball, si disponibles.
-- [ ] Produire et valider l'étude finale Zipf/Heaps avec un tokenizer clairement défini.
-- [ ] Conserver le `smoke_test.md` final avec les résultats de lecture, indexation, retrieval et correspondance qrels.
-
-Tant que ces éléments ne sont pas tous documentés, les résultats explicitement marqués comme historiques ou à compléter ne doivent pas être présentés comme des mesures finales vérifiées.
-
-
-## 15. Note de validation avant remise
-
-La présence d'un fichier ou d'un graphique dans le dépôt ne constitue pas, à elle seule, une preuve de validation. Avant remise, exécuter le smoke test sur `results/longeval_french_index_spacy_final`, vérifier les 6 330 identifiants `docno` des qrels sur cet index, puis reporter les statistiques exactes de l'index. Ne pas réutiliser les valeurs de l'ancienne branche UTF pour décrire la branche spaCy + Snowball.
 
 L'analyse Zipf/Heaps doit préciser son unité lexicale. Le script corrigé fourni avec ce dépôt applique `preprocessing.py` (spaCy + stopwords NLTK + Snowball) aux documents. Ses courbes décrivent donc le vocabulaire prétraité, et non le texte brut. Les statistiques issues d'une regex sur le texte brut ne sont pas directement comparables aux statistiques Terrier.
